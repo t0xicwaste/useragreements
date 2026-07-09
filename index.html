@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MVP PROXY — Пользовательское соглашение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="light"]{
+  --color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#ffffff;
+  --color-surface-offset:#f0eeea;--color-border:rgba(40,37,29,0.12);
+  --color-border-strong:rgba(40,37,29,0.2);--color-text:#28251d;
+  --color-text-muted:#6b6960;--color-text-faint:#a8a79f;
+  --color-primary:#01696f;--color-primary-hover:#0c4e54;
+  --color-warning:#964219;--color-warning-bg:rgba(150,66,25,0.07);
+  --color-warning-border:rgba(150,66,25,0.25);
+  --color-success:#437a22;--color-success-bg:rgba(67,122,34,0.07);
+  --color-success-border:rgba(67,122,34,0.25);
+  --shadow-sm:0 1px 3px rgba(40,37,29,0.06);
+  --shadow-md:0 4px 16px rgba(40,37,29,0.09);
+  --shadow-lg:0 12px 40px rgba(40,37,29,0.12);
+  --color-tg:#229ED9;--color-tg-hover:#1a8abf;
+}
+[data-theme="dark"]{
+  --color-bg:#161513;--color-surface:#1c1b19;--color-surface-2:#211f1d;
+  --color-surface-offset:#252320;--color-border:rgba(205,200,190,0.09);
+  --color-border-strong:rgba(205,200,190,0.17);--color-text:#cccac6;
+  --color-text-muted:#7a7876;--color-text-faint:#4e4d4b;
+  --color-primary:#4f98a3;--color-primary-hover:#227f8b;
+  --color-warning:#bb653b;--color-warning-bg:rgba(187,101,59,0.08);
+  --color-warning-border:rgba(187,101,59,0.25);
+  --color-success:#6daa45;--color-success-bg:rgba(109,170,69,0.08);
+  --color-success-border:rgba(109,170,69,0.22);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.55);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+  --color-bg:#161513;--color-surface:#1c1b19;--color-surface-2:#211f1d;
+  --color-surface-offset:#252320;--color-border:rgba(205,200,190,0.09);
+  --color-border-strong:rgba(205,200,190,0.17);--color-text:#cccac6;
+  --color-text-muted:#7a7876;--color-text-faint:#4e4d4b;
+  --color-primary:#4f98a3;--color-primary-hover:#227f8b;
+  --color-warning:#bb653b;--color-warning-bg:rgba(187,101,59,0.08);
+  --color-warning-border:rgba(187,101,59,0.25);
+  --color-success:#6daa45;--color-success-bg:rgba(109,170,69,0.08);
+  --color-success-border:rgba(109,170,69,0.22);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.55);
+}}
+:root{
+  --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;
+  --radius-xl:1rem;--radius-2xl:1.5rem;--radius-full:9999px;
+  --font-body:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;
+  --text-xs:clamp(0.7rem,1.8vw,0.8rem);--text-sm:clamp(0.82rem,2.1vw,0.92rem);
+  --text-base:clamp(0.93rem,2.4vw,1.03rem);--text-lg:clamp(1.05rem,3vw,1.22rem);
+  --text-xl:clamp(1.25rem,3.8vw,1.75rem);--text-hero:clamp(1.75rem,5.5vw,2.9rem);
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;
+  --space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;
+  --space-12:3rem;--space-16:4rem;--space-20:5rem;
+  --transition:200ms cubic-bezier(0.16,1,0.3,1);
+  --page-pad:clamp(var(--space-4),5vw,var(--space-8));
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:5rem;}
+body{font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);min-height:100dvh;line-height:1.65;}
+img,svg{display:block;max-width:100%;}
+button{cursor:pointer;background:none;border:none;font:inherit;color:inherit;}
+input{font:inherit;}
+a,button,input{transition:color var(--transition),background var(--transition),border-color var(--transition),box-shadow var(--transition),opacity var(--transition),transform var(--transition);}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm);}
+p{max-width:72ch;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;}}
+
+/* ── Header ── */
+.site-header{position:sticky;top:0;z-index:100;padding:var(--space-3) var(--page-pad);background:color-mix(in oklab,var(--color-bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--color-border);}
+.header-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);}
+.logo{display:flex;align-items:center;gap:var(--space-3);text-decoration:none;color:var(--color-text);flex-shrink:0;}
+.logo-icon{width:clamp(26px,5.5vw,32px);height:clamp(26px,5.5vw,32px);flex-shrink:0;border-radius:var(--radius-md);}
+.logo-name{font-size:clamp(0.85rem,2.8vw,0.98rem);font-weight:800;letter-spacing:-0.02em;}
+.logo-tag{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:400;margin-top:1px;display:none;}
+@media(min-width:520px){.logo-tag{display:block;}}
+
+/* Controls group */
+.header-controls{display:flex;align-items:center;gap:var(--space-2);flex-shrink:0;}
+
+/* Language switcher */
+.lang-switcher{display:flex;align-items:center;background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-full);padding:3px;gap:2px;}
+.lang-btn{font-size:var(--text-xs);font-weight:700;letter-spacing:.03em;padding:4px 10px;border-radius:var(--radius-full);color:var(--color-text-muted);line-height:1;}
+.lang-btn.active{background:var(--color-primary);color:#fff;box-shadow:0 1px 4px color-mix(in oklab,var(--color-primary) 40%,transparent);}
+.lang-btn:hover:not(.active){color:var(--color-text);background:var(--color-border);}
+
+/* Theme switcher */
+.theme-switcher{display:flex;align-items:center;background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-full);padding:3px;gap:2px;}
+.theme-btn{width:30px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-full);color:var(--color-text-muted);}
+.theme-btn.active{background:var(--color-primary);color:#fff;box-shadow:0 1px 4px color-mix(in oklab,var(--color-primary) 40%,transparent);}
+.theme-btn:hover:not(.active){color:var(--color-text);background:var(--color-border);}
+
+/* ── Page layout ── */
+.page{max-width:900px;margin:0 auto;padding:0 var(--page-pad);}
+
+/* ── Hero ── */
+.hero{text-align:center;padding:clamp(var(--space-10),8vw,var(--space-20)) var(--page-pad) clamp(var(--space-8),6vw,var(--space-12));max-width:900px;margin:0 auto;}
+.hero-badge{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--color-primary);background:color-mix(in oklab,var(--color-primary) 10%,var(--color-bg));border:1px solid color-mix(in oklab,var(--color-primary) 25%,transparent);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);margin-bottom:var(--space-5);}
+.hero-title{font-size:var(--text-hero);font-weight:800;letter-spacing:-0.035em;line-height:1.1;color:var(--color-text);margin-bottom:var(--space-4);}
+.hero-sub{font-size:var(--text-base);color:var(--color-text-muted);max-width:48ch;margin:0 auto var(--space-6);line-height:1.7;}
+.hero-meta{display:flex;align-items:center;justify-content:center;gap:clamp(var(--space-3),4vw,var(--space-6));flex-wrap:wrap;font-size:var(--text-xs);color:var(--color-text-faint);}
+.hero-meta-item{display:flex;align-items:center;gap:var(--space-2);}
+.hero-meta-item svg{color:var(--color-primary);opacity:.7;}
+
+/* ── Warning ── */
+.warning-banner{background:var(--color-warning-bg);border:1px solid var(--color-warning-border);border-left:3px solid var(--color-warning);border-radius:var(--radius-xl);padding:var(--space-4) var(--space-5);font-size:var(--text-sm);display:flex;gap:var(--space-3);align-items:flex-start;margin-bottom:var(--space-5);}
+.warning-icon{flex-shrink:0;color:var(--color-warning);margin-top:1px;}
+.warning-banner strong{display:block;font-weight:600;color:var(--color-warning);margin-bottom:2px;}
+.warning-banner p{color:var(--color-text-muted);line-height:1.6;}
+
+/* ── Clauses ── */
+.clauses{display:flex;flex-direction:column;gap:var(--space-4);margin-bottom:var(--space-6);}
+.clause{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:clamp(var(--space-5),4vw,var(--space-8));transition:border-color var(--transition),box-shadow var(--transition);}
+.clause:hover{border-color:var(--color-border-strong);box-shadow:var(--shadow-sm);}
+.clause-header{display:flex;align-items:flex-start;gap:var(--space-4);margin-bottom:var(--space-4);}
+.clause-num{flex-shrink:0;width:32px;height:32px;border-radius:var(--radius-md);background:color-mix(in oklab,var(--color-primary) 12%,var(--color-surface));color:var(--color-primary);font-size:var(--text-sm);font-weight:700;font-family:var(--font-mono);display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in oklab,var(--color-primary) 22%,transparent);}
+.clause-title{font-size:var(--text-lg);font-weight:700;letter-spacing:-0.015em;line-height:1.2;color:var(--color-text);padding-top:2px;}
+.clause-body{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.8;}
+.clause-body p+p{margin-top:var(--space-3);}
+.clause-body strong{color:var(--color-text);font-weight:600;}
+.tag{background:color-mix(in oklab,var(--color-primary) 10%,var(--color-surface));color:var(--color-primary);padding:1px 7px;border-radius:var(--radius-sm);font-weight:600;font-size:.9em;border:1px solid color-mix(in oklab,var(--color-primary) 18%,transparent);}
+.clause-list{list-style:none;margin-top:var(--space-4);display:flex;flex-direction:column;gap:var(--space-2);}
+.clause-list li{display:flex;gap:var(--space-3);align-items:flex-start;font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.7;}
+.clause-list li::before{content:'';flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--color-primary);margin-top:9px;opacity:.65;}
+
+/* ── Accept card ── */
+.accept-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:clamp(var(--space-6),5vw,var(--space-10));box-shadow:var(--shadow-md);margin-bottom:var(--space-16);}
+.accept-card-title{font-size:var(--text-xl);font-weight:800;letter-spacing:-0.025em;text-align:center;margin-bottom:var(--space-2);}
+.accept-card-sub{font-size:var(--text-sm);color:var(--color-text-muted);text-align:center;margin-bottom:var(--space-8);line-height:1.6;max-width:50ch;margin-left:auto;margin-right:auto;}
+.fields{display:flex;flex-direction:column;gap:var(--space-4);margin-bottom:var(--space-5);}
+@media(min-width:600px){.fields-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);}}
+.field-label{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-2);}
+.field-label-req{color:var(--color-primary);}
+.field-input{width:100%;padding:var(--space-3) var(--space-4);min-height:44px;font-size:var(--text-base);font-family:var(--font-body);background:var(--color-surface-2);border:1.5px solid var(--color-border);border-radius:var(--radius-lg);color:var(--color-text);outline:none;}
+.field-input::placeholder{color:var(--color-text-faint);}
+.field-input:focus{border-color:var(--color-primary);box-shadow:0 0 0 3px color-mix(in oklab,var(--color-primary) 15%,transparent);}
+.field-input.error{border-color:color-mix(in oklab,var(--color-warning) 55%,transparent);}
+.field-hint{font-size:var(--text-xs);color:var(--color-text-faint);margin-top:var(--space-1);}
+.field-error{font-size:var(--text-xs);color:var(--color-warning);margin-top:var(--space-1);display:none;}
+.field-error.show{display:block;}
+.check-row{display:flex;align-items:flex-start;gap:var(--space-3);background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5);margin-bottom:var(--space-5);cursor:pointer;}
+.check-row:hover{border-color:color-mix(in oklab,var(--color-primary) 30%,transparent);}
+.check-row input[type="checkbox"]{flex-shrink:0;width:18px;height:18px;accent-color:var(--color-primary);margin-top:2px;cursor:pointer;}
+.check-row label{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.65;cursor:pointer;}
+.check-row label strong{color:var(--color-text);}
+.btn-accept{display:flex;align-items:center;justify-content:center;gap:var(--space-2);width:100%;min-height:48px;padding:var(--space-3) var(--space-6);background:var(--color-primary);color:#fff;font-size:var(--text-base);font-weight:700;border-radius:var(--radius-full);box-shadow:0 2px 8px color-mix(in oklab,var(--color-primary) 35%,transparent);opacity:.35;pointer-events:none;}
+.btn-accept.active{opacity:1;pointer-events:auto;}
+.btn-accept.active:hover{background:var(--color-primary-hover);transform:translateY(-1px);box-shadow:0 4px 14px color-mix(in oklab,var(--color-primary) 45%,transparent);}
+.btn-accept.active:active{transform:translateY(0);}
+
+/* ── Result ── */
+#result-section{display:none;margin-top:var(--space-8);}
+#result-section.show{display:block;}
+.result-header{display:flex;align-items:center;gap:var(--space-4);background:var(--color-success-bg);border:1px solid var(--color-success-border);border-radius:var(--radius-xl);padding:var(--space-4) var(--space-5);margin-bottom:var(--space-5);}
+.result-header-icon{flex-shrink:0;color:var(--color-success);}
+.result-header strong{display:block;font-size:var(--text-base);color:var(--color-success);font-weight:700;margin-bottom:2px;}
+.result-header p{font-size:var(--text-xs);color:var(--color-text-muted);}
+.ticket{background:var(--color-surface-offset);border:1px dashed color-mix(in oklab,var(--color-primary) 22%,transparent);border-radius:var(--radius-xl);padding:clamp(var(--space-4),3vw,var(--space-6));font-family:var(--font-mono);font-size:clamp(0.65rem,1.8vw,0.78rem);color:var(--color-text-muted);line-height:1.9;margin-bottom:var(--space-4);overflow-x:auto;}
+.ticket-row{display:flex;gap:var(--space-2);flex-wrap:wrap;}
+.tk{color:var(--color-text-faint);min-width:140px;flex-shrink:0;}
+.tv{color:var(--color-text);font-weight:600;word-break:break-all;}
+.t-divider{border:none;border-top:1px solid var(--color-border);margin:var(--space-2) 0;}
+.t-code{color:var(--color-primary);font-size:clamp(0.75rem,2.5vw,0.9rem);font-weight:700;word-break:break-all;letter-spacing:.04em;}
+.ticket-actions{display:flex;gap:var(--space-3);margin-bottom:var(--space-4);flex-wrap:wrap;}
+.btn-action{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);font-weight:600;padding:var(--space-3) var(--space-4);min-height:44px;border-radius:var(--radius-full);border:1.5px solid var(--color-border);color:var(--color-text);background:var(--color-surface-2);flex:1;justify-content:center;}
+.btn-action:hover{background:var(--color-surface-offset);border-color:color-mix(in oklab,var(--color-primary) 30%,transparent);color:var(--color-primary);}
+.btn-telegram{display:flex;align-items:center;justify-content:center;gap:var(--space-3);width:100%;min-height:52px;padding:var(--space-4) var(--space-6);background:var(--color-tg);color:#fff !important;font-size:var(--text-base);font-weight:700;border-radius:var(--radius-full);text-decoration:none;box-shadow:0 2px 8px rgba(34,158,217,0.3);}
+.btn-telegram:hover{background:var(--color-tg-hover);transform:translateY(-1px);box-shadow:0 4px 14px rgba(34,158,217,0.4);}
+.btn-telegram:active{transform:translateY(0);}
+.btn-telegram-hint{text-align:center;font-size:var(--text-xs);color:var(--color-text-faint);margin-top:var(--space-3);}
+.btn-telegram-hint a{color:var(--color-primary);text-decoration:none;}
+.btn-telegram-hint a:hover{text-decoration:underline;}
+.site-footer{text-align:center;padding:var(--space-8) var(--page-pad);font-size:var(--text-xs);color:var(--color-text-faint);border-top:1px solid var(--color-border);}
+
+@media(max-width:480px){
+  .hero-title{letter-spacing:-0.025em;}
+  .hero-sub{font-size:var(--text-sm);}
+  .tk{min-width:100px;}
+  .ticket-actions{flex-direction:column;}
+}
+@media(min-width:1024px){
+  .clause{padding:var(--space-8) var(--space-10);}
+  .accept-card{padding:var(--space-12);}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="MVP PROXY">
+      <img class="logo-icon" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/apache-druid.svg" alt="MVP PROXY" width="32" height="32" loading="eager">
+      <div>
+        <div class="logo-name">MVP PROXY</div>
+        <div class="logo-tag" data-i18n="logo_tag">Пользовательское соглашение</div>
+      </div>
+    </a>
+
+    <div class="header-controls">
+      <!-- Language -->
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')" aria-pressed="true">RU</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')" aria-pressed="false">EN</button>
+      </div>
+      <!-- Theme -->
+      <div class="theme-switcher" role="group" aria-label="Theme">
+        <button class="theme-btn" id="btn-light" onclick="setTheme('light')" aria-label="Light theme" title="Light">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <button class="theme-btn active" id="btn-dark" onclick="setTheme('dark')" aria-label="Dark theme" title="Dark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-badge">
+    <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="4"/></svg>
+    <span data-i18n="hero_badge">Официальный документ</span>
+  </div>
+  <h1 class="hero-title" data-i18n="hero_title">Пользовательское соглашение</h1>
+  <p class="hero-sub" data-i18n="hero_sub">Перед подключением к сервису MVP PROXY прочитайте условия. Принимая соглашение, вы подтверждаете понимание ограничений сервиса.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span data-i18n="hero_date">09 июля 2026 г.</span>
+    </div>
+    <div class="hero-meta-item">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      MVP PROXY
+    </div>
+    <div class="hero-meta-item">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <span data-i18n="hero_readtime">~3 мин. на чтение</span>
+    </div>
+  </div>
+</section>
+
+<div class="page">
+  <div class="warning-banner" role="note">
+    <svg class="warning-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <div>
+      <strong data-i18n="warn_title">Важно прочитать перед использованием</strong>
+      <p data-i18n="warn_body">Используя MVP PROXY, вы безоговорочно принимаете все условия ниже. Если вы не согласны — не используйте сервис.</p>
+    </div>
+  </div>
+</div>
+
+<div class="page clauses">
+
+  <div class="clause">
+    <div class="clause-header">
+      <div class="clause-num">01</div>
+      <h2 class="clause-title" data-i18n="c1_title">Отсутствие гарантий работоспособности</h2>
+    </div>
+    <div class="clause-body">
+      <p data-i18n="c1_p1">MVP PROXY предоставляется <span class="tag">«как есть»</span> — без каких-либо гарантий бесперебойной, стабильной или непрерывной работы. Скорость и качество соединения не гарантируются.</p>
+      <p data-i18n="c1_p2">Доступность сервиса может изменяться в любой момент без предупреждения. Возможные ситуации:</p>
+      <ul class="clause-list">
+        <li data-i18n="c1_l1">Полная или частичная блокировка на уровне интернет-провайдера или государственных систем фильтрации трафика</li>
+        <li data-i18n="c1_l2">Замедление, разрыв или деградация соединения из-за изменений сетевой инфраструктуры</li>
+        <li data-i18n="c1_l3">Снижение эффективности вследствие DPI-фильтрации, анализа трафика и иных методов блокировки</li>
+        <li data-i18n="c1_l4">Технические сбои и отказы серверных узлов, в том числе без возможности восстановления</li>
+        <li data-i18n="c1_l5">Форс-мажорные обстоятельства, действия третьих лиц или изменения в законодательстве</li>
+      </ul>
+      <p style="margin-top:var(--space-4)" data-i18n="c1_p3">MVP PROXY не несёт ответственности ни за одну из перечисленных ситуаций.</p>
+    </div>
+  </div>
+
+  <div class="clause">
+    <div class="clause-header">
+      <div class="clause-num">02</div>
+      <h2 class="clause-title" data-i18n="c2_title">Возможность полной недоступности</h2>
+    </div>
+    <div class="clause-body">
+      <p data-i18n="c2_p1">Пользователь осознаёт, что сервис MVP PROXY может <strong>частично или полностью прекратить работу</strong> без предупреждения по причинам вне контроля MVP PROXY:</p>
+      <ul class="clause-list">
+        <li data-i18n="c2_l1">Блокировка VPN-протоколов и IP-адресов со стороны провайдеров и операторов связи</li>
+        <li data-i18n="c2_l2">Государственные регуляторные запреты на технологии обхода ограничений</li>
+        <li data-i18n="c2_l3">Глобальные сбои сетевой инфраструктуры (BGP-инциденты, DDoS-атаки, физические обрывы каналов)</li>
+        <li data-i18n="c2_l4">Плановые и внеплановые технические работы на серверах MVP PROXY</li>
+        <li data-i18n="c2_l5">Прекращение поддержки используемых протоколов на стороне провайдеров транзита</li>
+      </ul>
+      <p style="margin-top:var(--space-4)" data-i18n="c2_p2">MVP PROXY не несёт ответственности за прямые или косвенные последствия недоступности сервиса.</p>
+    </div>
+  </div>
+
+  <div class="clause">
+    <div class="clause-header">
+      <div class="clause-num">03</div>
+      <h2 class="clause-title" data-i18n="c3_title">Отказ от возврата средств</h2>
+    </div>
+    <div class="clause-body">
+      <p data-i18n="c3_p1">Оплата за доступ к сервису MVP PROXY <strong>возврату не подлежит ни при каких обстоятельствах.</strong> Пользователь оплачивает предоставление доступа к сервису — не гарантию его работоспособности.</p>
+      <p data-i18n="c3_p2">Возврат не производится, в том числе в случаях:</p>
+      <ul class="clause-list">
+        <li data-i18n="c3_l1">Частичной или полной недоступности сервиса в оплаченный период</li>
+        <li data-i18n="c3_l2">Снижения скорости, стабильности или качества соединения</li>
+        <li data-i18n="c3_l3">Блокировки сервиса провайдером или государственными органами</li>
+        <li data-i18n="c3_l4">Несовместимости с устройством, операционной системой или приложением пользователя</li>
+        <li data-i18n="c3_l5">Досрочного прекращения использования по решению пользователя</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="clause">
+    <div class="clause-header">
+      <div class="clause-num">04</div>
+      <h2 class="clause-title" data-i18n="c4_title">Полный отказ от претензий</h2>
+    </div>
+    <div class="clause-body">
+      <p data-i18n="c4_p1">Пользователь <strong>явно и безоговорочно подтверждает</strong>, что не имеет и не будет иметь финансовых, правовых или иных претензий к MVP PROXY в отношении:</p>
+      <ul class="clause-list">
+        <li data-i18n="c4_l1">Любых убытков — прямых или косвенных — в связи с использованием или невозможностью использования сервиса</li>
+        <li data-i18n="c4_l2">Потери данных или нарушения конфиденциальности вследствие технических сбоев</li>
+        <li data-i18n="c4_l3">Качества, скорости или стабильности соединения</li>
+        <li data-i18n="c4_l4">Доступности конкретных ресурсов или сервисов через MVP PROXY</li>
+        <li data-i18n="c4_l5">Изменения условий или прекращения работы сервиса в любой момент</li>
+      </ul>
+      <p style="margin-top:var(--space-4)" data-i18n="c4_p2">Совокупная ответственность MVP PROXY не превышает суммы, уплаченной за последние <span class="tag">30 дней</span>. Для бесплатного доступа ответственность исключается полностью.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="page">
+  <div class="accept-card">
+    <h2 class="accept-card-title" data-i18n="form_title">Подтвердить согласие</h2>
+    <p class="accept-card-sub" data-i18n="form_sub">Заполните форму ниже. После принятия вы получите код подтверждения — его нужно отправить администратору в Telegram для получения доступа.</p>
+
+    <div id="form-area">
+      <div class="fields">
+        <div class="fields-row">
+          <div class="field">
+            <div class="field-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span data-i18n="label_fio">ФИО</span> <span class="field-label-req">*</span>
+            </div>
+            <input class="field-input" type="text" id="field-fio" autocomplete="name" oninput="checkReady()" data-placeholder-i18n="ph_fio" placeholder="Иванов Иван Иванович">
+            <div class="field-hint" data-i18n="hint_fio">Минимум фамилия и имя — например: Иванов Иван (отчество по желанию)</div>
+            <div class="field-error" id="err-fio" data-i18n="err_fio">Укажите минимум фамилию и имя через пробел</div>
+          </div>
+          <div class="field">
+            <div class="field-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.247l-2.03 9.568c-.144.65-.527.808-1.067.502l-2.937-2.163-1.418 1.364c-.157.157-.288.288-.59.288l.21-2.992 5.444-4.918c.237-.21-.052-.326-.366-.116l-6.728 4.236-2.898-.904c-.63-.196-.643-.63.132-.931l11.307-4.36c.524-.192.983.128.941.426z"/></svg>
+              Telegram <span class="field-label-req">*</span>
+            </div>
+            <input class="field-input" type="text" id="field-tg" placeholder="@username" autocomplete="off" oninput="checkReady()">
+            <div class="field-hint" data-i18n="hint_tg">Формат: @username — минимум 5 символов, только латиница, цифры и _</div>
+            <div class="field-error" id="err-tg" data-i18n="err_tg">Username должен начинаться с @ и содержать минимум 5 символов (буквы, цифры, _)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggleCheck()">
+        <input type="checkbox" id="accept-check" onchange="checkReady()" onclick="event.stopPropagation()">
+        <label for="accept-check" data-i18n="check_label">
+          Я прочитал(а) и принимаю <strong>Пользовательское соглашение MVP PROXY</strong> — включая условия об отсутствии гарантий работоспособности, возможности полной недоступности, отказе от возврата средств и полном отсутствии претензий.
+        </label>
+      </div>
+
+      <button class="btn-accept" id="btn-accept" onclick="onAccept()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        <span data-i18n="btn_accept">Принять соглашение</span>
+      </button>
+    </div>
+
+    <div id="result-section">
+      <div class="result-header">
+        <svg class="result-header-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div>
+          <strong data-i18n="result_title">Соглашение принято</strong>
+          <p data-i18n="result_sub">Отправьте код ниже администратору для получения доступа</p>
+        </div>
+      </div>
+      <div class="ticket" id="ticket-block">
+        <div class="ticket-row"><span class="tk" data-i18n="tk_service">Сервис:</span><span class="tv">MVP PROXY</span></div>
+        <div class="ticket-row"><span class="tk" data-i18n="tk_doc">Документ:</span><span class="tv" data-i18n="tk_docval">Пользовательское соглашение v1.0</span></div>
+        <div class="t-divider"></div>
+        <div class="ticket-row"><span class="tk" data-i18n="tk_fio">ФИО:</span><span class="tv" id="t-fio">—</span></div>
+        <div class="ticket-row"><span class="tk">Telegram:</span><span class="tv" id="t-tg">—</span></div>
+        <div class="t-divider"></div>
+        <div class="ticket-row"><span class="tk" data-i18n="tk_date">Дата:</span><span class="tv" id="t-date">—</span></div>
+        <div class="ticket-row"><span class="tk" data-i18n="tk_time">Время (UTC):</span><span class="tv" id="t-time">—</span></div>
+        <div class="t-divider"></div>
+        <div class="ticket-row"><span class="tk" data-i18n="tk_status">Статус:</span><span class="tv" data-i18n="tk_statusval">✓ СОГЛАСИЕ ПОДТВЕРЖДЕНО</span></div>
+        <div class="ticket-row"><span class="tk" data-i18n="tk_code">Код:</span></div>
+        <div class="t-code" id="t-code"></div>
+      </div>
+      <div class="ticket-actions">
+        <button class="btn-action" onclick="copyTicket()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-i18n="btn_copy">Скопировать</span>
+        </button>
+        <button class="btn-action" onclick="downloadTicket()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="btn_download">Скачать</span>
+        </button>
+      </div>
+      <a class="btn-telegram" href="#" onclick="openTelegram(event);return false;" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.247l-2.03 9.568c-.144.65-.527.808-1.067.502l-2.937-2.163-1.418 1.364c-.157.157-.288.288-.59.288l.21-2.992 5.444-4.918c.237-.21-.052-.326-.366-.116l-6.728 4.236-2.898-.904c-.63-.196-.643-.63.132-.931l11.307-4.36c.524-.192.983.128.941.426z"/></svg>
+        <span data-i18n="btn_tg">Отправить в Telegram</span>
+      </a>
+      <p class="btn-telegram-hint" data-i18n="tg_hint">Нет Telegram? <a href="mailto:admin@mvproxy.net">Напишите на email</a></p>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <span data-i18n="footer">© 2026 MVP PROXY. Все права защищены.</span>
+</footer>
+
+<script>
+// ── i18n ──────────────────────────────────────────────
+var LANG = {
+  ru: {
+    logo_tag:'Пользовательское соглашение', hero_badge:'Официальный документ',
+    hero_title:'Пользовательское соглашение',
+    hero_sub:'Перед подключением к сервису MVP PROXY прочитайте условия. Принимая соглашение, вы подтверждаете понимание ограничений сервиса.',
+    hero_date:'09 июля 2026 г.', hero_readtime:'~3 мин. на чтение',
+    warn_title:'Важно прочитать перед использованием',
+    warn_body:'Используя MVP PROXY, вы безоговорочно принимаете все условия ниже. Если вы не согласны — не используйте сервис.',
+    c1_title:'Отсутствие гарантий работоспособности',
+    c1_p1:'MVP PROXY предоставляется <span class="tag">«как есть»</span> — без каких-либо гарантий бесперебойной, стабильной или непрерывной работы. Скорость и качество соединения не гарантируются.',
+    c1_p2:'Доступность сервиса может изменяться в любой момент без предупреждения. Возможные ситуации:',
+    c1_l1:'Полная или частичная блокировка на уровне интернет-провайдера или государственных систем фильтрации трафика',
+    c1_l2:'Замедление, разрыв или деградация соединения из-за изменений сетевой инфраструктуры',
+    c1_l3:'Снижение эффективности вследствие DPI-фильтрации, анализа трафика и иных методов блокировки',
+    c1_l4:'Технические сбои и отказы серверных узлов, в том числе без возможности восстановления',
+    c1_l5:'Форс-мажорные обстоятельства, действия третьих лиц или изменения в законодательстве',
+    c1_p3:'MVP PROXY не несёт ответственности ни за одну из перечисленных ситуаций.',
+    c2_title:'Возможность полной недоступности',
+    c2_p1:'Пользователь осознаёт, что сервис MVP PROXY может <strong>частично или полностью прекратить работу</strong> без предупреждения по причинам вне контроля MVP PROXY:',
+    c2_l1:'Блокировка VPN-протоколов и IP-адресов со стороны провайдеров и операторов связи',
+    c2_l2:'Государственные регуляторные запреты на технологии обхода ограничений',
+    c2_l3:'Глобальные сбои сетевой инфраструктуры (BGP-инциденты, DDoS-атаки, физические обрывы каналов)',
+    c2_l4:'Плановые и внеплановые технические работы на серверах MVP PROXY',
+    c2_l5:'Прекращение поддержки используемых протоколов на стороне провайдеров транзита',
+    c2_p2:'MVP PROXY не несёт ответственности за прямые или косвенные последствия недоступности сервиса.',
+    c3_title:'Отказ от возврата средств',
+    c3_p1:'Оплата за доступ к сервису MVP PROXY <strong>возврату не подлежит ни при каких обстоятельствах.</strong> Пользователь оплачивает предоставление доступа к сервису — не гарантию его работоспособности.',
+    c3_p2:'Возврат не производится, в том числе в случаях:',
+    c3_l1:'Частичной или полной недоступности сервиса в оплаченный период',
+    c3_l2:'Снижения скорости, стабильности или качества соединения',
+    c3_l3:'Блокировки сервиса провайдером или государственными органами',
+    c3_l4:'Несовместимости с устройством, операционной системой или приложением пользователя',
+    c3_l5:'Досрочного прекращения использования по решению пользователя',
+    c4_title:'Полный отказ от претензий',
+    c4_p1:'Пользователь <strong>явно и безоговорочно подтверждает</strong>, что не имеет и не будет иметь финансовых, правовых или иных претензий к MVP PROXY в отношении:',
+    c4_l1:'Любых убытков — прямых или косвенных — в связи с использованием или невозможностью использования сервиса',
+    c4_l2:'Потери данных или нарушения конфиденциальности вследствие технических сбоев',
+    c4_l3:'Качества, скорости или стабильности соединения',
+    c4_l4:'Доступности конкретных ресурсов или сервисов через MVP PROXY',
+    c4_l5:'Изменения условий или прекращения работы сервиса в любой момент',
+    c4_p2:'Совокупная ответственность MVP PROXY не превышает суммы, уплаченной за последние <span class="tag">30 дней</span>. Для бесплатного доступа ответственность исключается полностью.',
+    form_title:'Подтвердить согласие',
+    form_sub:'Заполните форму ниже. После принятия вы получите код подтверждения — его нужно отправить администратору в Telegram для получения доступа.',
+    label_fio:'ФИО', ph_fio:'Иванов Иван Иванович',
+    hint_fio:'Минимум фамилия и имя — например: Иванов Иван (отчество по желанию)',
+    err_fio:'Укажите минимум фамилию и имя через пробел',
+    hint_tg:'Формат: @username — минимум 5 символов, только латиница, цифры и _',
+    err_tg:'Username должен начинаться с @ и содержать минимум 5 символов (буквы, цифры, _)',
+    check_label:'Я прочитал(а) и принимаю <strong>Пользовательское соглашение MVP PROXY</strong> — включая условия об отсутствии гарантий работоспособности, возможности полной недоступности, отказе от возврата средств и полном отсутствии претензий.',
+    btn_accept:'Принять соглашение',
+    result_title:'Соглашение принято', result_sub:'Отправьте код ниже администратору для получения доступа',
+    tk_service:'Сервис:', tk_doc:'Документ:', tk_docval:'Пользовательское соглашение v1.0',
+    tk_fio:'ФИО:', tk_date:'Дата:', tk_time:'Время (UTC):',
+    tk_status:'Статус:', tk_statusval:'✓ СОГЛАСИЕ ПОДТВЕРЖДЕНО', tk_code:'Код:',
+    btn_copy:'Скопировать', btn_download:'Скачать', btn_tg:'Отправить в Telegram',
+    tg_hint:'Нет Telegram? <a href="mailto:admin@mvproxy.net">Напишите на email</a>',
+    footer:'© 2026 MVP PROXY. Все права защищены.'
+  },
+  en: {
+    logo_tag:'Terms of Service', hero_badge:'Official Document',
+    hero_title:'Terms of Service',
+    hero_sub:'Please read these terms before connecting to MVP PROXY. By accepting, you confirm that you understand the service limitations.',
+    hero_date:'July 9, 2026', hero_readtime:'~3 min read',
+    warn_title:'Important — Read Before Use',
+    warn_body:'By using MVP PROXY, you unconditionally accept all terms below. If you disagree, do not use the service.',
+    c1_title:'No Warranty of Availability',
+    c1_p1:'MVP PROXY is provided <span class="tag">"as is"</span> — without any guarantee of uninterrupted, stable, or continuous operation. Connection speed and quality are not guaranteed.',
+    c1_p2:'Service availability may change at any time without notice. Possible situations include:',
+    c1_l1:'Full or partial blocking by your internet service provider or government traffic-filtering systems',
+    c1_l2:'Connection slowdown, drops, or degradation due to changes in network infrastructure',
+    c1_l3:'Reduced effectiveness due to DPI filtering, traffic analysis, or other blocking methods',
+    c1_l4:'Technical failures or server node outages, including permanent failures',
+    c1_l5:'Force majeure events, third-party actions, or changes in legislation',
+    c1_p3:'MVP PROXY bears no responsibility for any of the above situations.',
+    c2_title:'Possibility of Complete Unavailability',
+    c2_p1:'The user acknowledges that MVP PROXY may <strong>partially or completely stop working</strong> without notice, for reasons beyond MVP PROXY\'s control:',
+    c2_l1:'Blocking of VPN protocols and IP addresses by providers and operators',
+    c2_l2:'Government regulatory bans on circumvention technologies',
+    c2_l3:'Global network infrastructure failures (BGP incidents, DDoS attacks, physical cable cuts)',
+    c2_l4:'Scheduled and unscheduled maintenance on MVP PROXY servers',
+    c2_l5:'Discontinued protocol support by transit providers',
+    c2_p2:'MVP PROXY is not liable for any direct or indirect consequences of service unavailability.',
+    c3_title:'No Refund Policy',
+    c3_p1:'Payment for access to MVP PROXY is <strong>non-refundable under any circumstances.</strong> The user pays for access to the service — not for a guarantee of its functionality.',
+    c3_p2:'No refunds will be issued, including in cases of:',
+    c3_l1:'Partial or complete service unavailability during a paid period',
+    c3_l2:'Reduced connection speed, stability, or quality',
+    c3_l3:'Service blocking by a provider or government authority',
+    c3_l4:'Incompatibility with the user\'s device, OS, or application',
+    c3_l5:'Early termination of use by the user\'s own decision',
+    c4_title:'Full Waiver of Claims',
+    c4_p1:'The user <strong>explicitly and unconditionally confirms</strong> that they have no and will have no financial, legal, or other claims against MVP PROXY regarding:',
+    c4_l1:'Any losses — direct or indirect — related to use or inability to use the service',
+    c4_l2:'Data loss or privacy breaches due to technical failures',
+    c4_l3:'Connection quality, speed, or stability',
+    c4_l4:'Availability of specific resources or services via MVP PROXY',
+    c4_l5:'Changes to terms or cessation of service at any time',
+    c4_p2:'The total liability of MVP PROXY shall not exceed the amount paid by the user in the last <span class="tag">30 days</span>. For free-tier access, liability is excluded entirely.',
+    form_title:'Confirm Agreement',
+    form_sub:'Fill in the form below. After accepting, you will receive a confirmation code to send to the administrator on Telegram to get access.',
+    label_fio:'Full Name', ph_fio:'John Smith',
+    hint_fio:'At least last name and first name — e.g. Smith John (middle name optional)',
+    err_fio:'Please enter at least your last name and first name separated by a space',
+    hint_tg:'Format: @username — at least 5 characters, Latin letters, digits and _ only',
+    err_tg:'Username must start with @ and contain at least 5 characters (letters, digits, _)',
+    check_label:'I have read and accept the <strong>MVP PROXY Terms of Service</strong> — including the no-warranty, possible complete unavailability, no-refund, and full waiver-of-claims conditions.',
+    btn_accept:'Accept Agreement',
+    result_title:'Agreement Accepted', result_sub:'Send the code below to the administrator to get access',
+    tk_service:'Service:', tk_doc:'Document:', tk_docval:'Terms of Service v1.0',
+    tk_fio:'Full Name:', tk_date:'Date:', tk_time:'Time (UTC):',
+    tk_status:'Status:', tk_statusval:'✓ AGREEMENT CONFIRMED', tk_code:'Code:',
+    btn_copy:'Copy', btn_download:'Download', btn_tg:'Send via Telegram',
+    tg_hint:'No Telegram? <a href="mailto:admin@mvproxy.net">Email us</a>',
+    footer:'© 2026 MVP PROXY. All rights reserved.'
+  }
+};
+
+var currentLang = 'ru';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-ru').setAttribute('aria-pressed', lang === 'ru');
+  document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en');
+  var d = LANG[lang];
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (d[key] !== undefined) el.innerHTML = d[key];
+  });
+  document.querySelectorAll('[data-placeholder-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-placeholder-i18n');
+    if (d[key] !== undefined) el.placeholder = d[key];
+  });
+  document.title = lang === 'en' ? 'MVP PROXY — Terms of Service' : 'MVP PROXY — Пользовательское соглашение';
+}
+
+// ── Theme ──────────────────────────────────────────────
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('btn-light').classList.toggle('active', theme === 'light');
+  document.getElementById('btn-dark').classList.toggle('active', theme === 'dark');
+}
+
+// Init theme from system preference
+(function(){
+  var sys = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  setTheme(sys);
+})();
+
+// ── Form validation ────────────────────────────────────
+function validateFio(v) { return v.trim().split(/\s+/).filter(Boolean).length >= 2; }
+function validateTg(v) {
+  var t = v.trim();
+  if (!t.startsWith('@')) t = '@' + t;
+  return /^@[a-zA-Z0-9_]{4,}$/.test(t);
+}
+
+function checkReady() {
+  var fio = document.getElementById('field-fio').value;
+  var tg  = document.getElementById('field-tg').value;
+  var cb  = document.getElementById('accept-check').checked;
+  document.getElementById('btn-accept').classList.toggle('active', validateFio(fio) && validateTg(tg) && cb);
+}
+
+function toggleCheck() {
+  var cb = document.getElementById('accept-check');
+  cb.checked = !cb.checked;
+  checkReady();
+}
+
+// ── Accept ─────────────────────────────────────────────
+var ticketText = '';
+
+function onAccept() {
+  var fio = document.getElementById('field-fio').value.trim();
+  var tg  = document.getElementById('field-tg').value.trim();
+  if (!tg.startsWith('@')) tg = '@' + tg;
+  var ok = true;
+  document.getElementById('err-fio').classList.remove('show');
+  document.getElementById('field-fio').classList.remove('error');
+  document.getElementById('err-tg').classList.remove('show');
+  document.getElementById('field-tg').classList.remove('error');
+  if (!validateFio(fio)) { document.getElementById('err-fio').classList.add('show'); document.getElementById('field-fio').classList.add('error'); ok = false; }
+  if (!validateTg(tg))   { document.getElementById('err-tg').classList.add('show');  document.getElementById('field-tg').classList.add('error');  ok = false; }
+  if (!ok) return;
+  var now = new Date();
+  var dateStr = now.toISOString().split('T')[0];
+  var timeStr = now.toISOString().split('T')[1].substring(0, 8) + ' UTC';
+  var code = 'MVPP-' + btoa(fio + tg + dateStr).replace(/[^A-Z0-9]/gi,'').toUpperCase().substring(0, 16);
+  document.getElementById('t-fio').textContent  = fio;
+  document.getElementById('t-tg').textContent   = tg;
+  document.getElementById('t-date').textContent = dateStr;
+  document.getElementById('t-time').textContent = timeStr;
+  document.getElementById('t-code').textContent = code;
+  var d = LANG[currentLang];
+  ticketText = [
+    '=== MVP PROXY ===',
+    (d.tk_service || 'Service:') + ' MVP PROXY',
+    (d.tk_doc     || 'Document:') + ' ' + (d.tk_docval || 'Terms of Service v1.0'),
+    (d.tk_fio     || 'Name:') + ' ' + fio,
+    'Telegram: ' + tg,
+    (d.tk_date    || 'Date:') + ' ' + dateStr,
+    (d.tk_time    || 'Time (UTC):') + ' ' + timeStr,
+    (d.tk_status  || 'Status:') + ' ' + (d.tk_statusval || '✓ CONFIRMED'),
+    (d.tk_code    || 'Code:') + ' ' + code,
+    '================'
+  ].join('\n');
+  document.getElementById('form-area').style.display = 'none';
+  document.getElementById('result-section').classList.add('show');
+  document.getElementById('result-section').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function copyTicket() {
+  if (!ticketText) return;
+  navigator.clipboard.writeText(ticketText).then(function() {
+    var btn = event.currentTarget;
+    var orig = btn.querySelector('[data-i18n]');
+    if (orig) { var t = orig.innerHTML; orig.innerHTML = '✓'; setTimeout(function(){ orig.innerHTML = t; }, 2000); }
+  });
+}
+
+function downloadTicket() {
+  if (!ticketText) return;
+  var blob = new Blob([ticketText], {type:'text/plain;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mvproxy-agreement.txt';
+  a.click();
+}
+
+function openTelegram(e) {
+  e.preventDefault();
+  if (!ticketText) return;
+  window.open('https://t.me/akimov_m_spb?text=' + encodeURIComponent(ticketText), '_blank', 'noopener,noreferrer');
+}
+</script>
+</body>
+</html>
